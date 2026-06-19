@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        .box {
+            width: 400px;
+            height: 500px;
+            border: 1px solid black;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(4, 100px);
+            grid-template-rows: repeat(5, 100px);
+            padding: 50px;
+            gap: 10px;
+
+            justify-content: center;
+            align-content: center;
+            scale: 0.8;
+        }
+
+        .sbox {
+            border: 1px solid;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #screen {
+            grid-column: 1/5;
+            display: flex;
+            justify-content: end;
+            align-items: end;
+            font-size: 30px;
+        }
+    </style>
+</head>
+
+</html>
+
+<body>
+    <div class="box">
+        <div class="sbox" id="screen">0</div>
+        <div class="sbox" onclick="cal('7')">7</div>
+        <div class="sbox" onclick="cal('8')">8</div>
+        <div class="sbox" onclick="cal('9')">9</div>
+        <div class="sbox" onclick="cal('*')">*</div>
+        <div class="sbox" onclick="cal('4')">4</div>
+        <div class="sbox" onclick="cal('5')">5</div>
+        <div class="sbox" onclick="cal('6')">6</div>
+        <div class="sbox" onclick="cal('/')">/</div>
+        <div class="sbox" onclick="cal('1')">1</div>
+        <div class="sbox" onclick="cal('2')">2</div>
+        <div class="sbox" onclick="cal('3')">3</div>
+        <div class="sbox" onclick="cal('+')">+</div>
+        <div class="sbox" onclick="cal('.')">.</div>
+        <div class="sbox" onclick="cal('0')">0</div>
+        <div class="sbox" onclick="cal('=')">=</div>
+        <div class="sbox" onclick="cal('-')">-</div>
+
+
+        <script>
+            let screentxt = document.getElementById("screen").innerText;
+            function screenUpdate(txt) {
+
+                screentxt += txt
+                console.log(screentxt);
+                document.getElementById("screen").innerText = screentxt
+
+            }
+            function cal(btn) {
+
+                switch (btn) {
+                    case '1':
+                        screenUpdate('1');
+                        break
+                    case '2':
+                        screenUpdate('2');
+                        break
+                    case '3':
+                        screenUpdate('3');
+                        break
+                    case '4':
+                        screenUpdate('4');
+                        break
+                    case '5':
+                        screenUpdate('5');
+                        break
+                    case '6':
+                        screenUpdate('6');
+                        break
+                    case '7':
+                        screenUpdate('7');
+                        break
+                    case '8':
+                        screenUpdate('8');
+                        break
+                    case '9':
+                        screenUpdate('9');
+                        break
+                    case '0':
+                        screenUpdate('0');
+                        break
+                    case '.':
+                        screenUpdate('.');
+                        break
+                    case '+':
+                        screenUpdate('+');
+                        break
+                    case '-':
+                        screenUpdate('-');
+                        break
+                    case '*':
+                        screenUpdate('*');
+                        break
+                    case '/':
+                        screenUpdate('/');
+                        break
+                    case '=':
+                        screenUpdate("=")
+                        let temp = document.getElementById("screen").innertext;
+                        temp = eval(temp)
+                        console.log(temp);
+                        document.getElementById("screen").innerText = Temp
+                        break
+
+
+                }
+            }
+
+        </script>
+</body>
+
+</html>
